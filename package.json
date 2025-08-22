@@ -36,7 +36,6 @@
     "chalk": "^4.1.2",
     "chokidar": "^3.6.0",
     "clone-response": "^1.0.3",
-    "cloudinary": "^2.7.0",
     "color-convert": "^2.0.1",
     "color-name": "^1.1.4",
     "combined-stream": "^1.0.8",
