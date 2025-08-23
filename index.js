@@ -120,9 +120,7 @@ app.use((req,res,next)=>{
     next();
 })
 
-// app.get("/",(req,res)=>{
-//     res.render("home.ejs");
-// })
+
 // app.get("/demo",async (req,res)=>{
 //     let fakeuser=new User(
 //         {email:"dem",
@@ -133,11 +131,13 @@ app.use((req,res,next)=>{
 //     res.send(resisterUser);
 // })
 
-
-
+app.get("/",(req,res)=>{
+    res.render("home.ejs");
+})
+app.use("/",userRouter);
 app.use("/lists",listsRouter);
 app.use("/lists/:id/reviews",reviewsRouter);
-app.use("/",userRouter);
+
 
 
 
@@ -147,15 +147,15 @@ app.all( /.*/,(req,res,next)=>{
     console.log("The missing request path",req.path);
     req.flash("error","Page not found");
     res.redirect("/lists");
-    next( new ExpressError(404,"Page not found") );
+    // next( new ExpressError(404,"Page not found") );
 })
 
-// app.use((err,req,res,next)=>{
-//     let {statusCode=500,message="Something went wrong"}=err;
-//     console.log(err.message);
-//     // res.status(statusCode).send(message);
-//     res.status(statusCode).render("error.ejs",{err}); 
-// })
+app.use((err,req,res,next)=>{
+    let {statusCode=500,message="Something went wrong"}=err;
+    console.log(err.message);
+    // res.status(statusCode).send(message);
+    res.status(statusCode).render("error.ejs",{err}); 
+})
 
 app.listen(3000,()=>{
     console.log("App is listening on port 3000");
