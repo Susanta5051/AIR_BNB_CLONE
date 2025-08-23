@@ -144,7 +144,7 @@ app.use("/",userRouter);
 
 
 app.all( /.*/,(req,res,next)=>{
-    
+    console.log("The missing request path",req.path);
     req.flash("error","Page not found");
     res.redirect("/lists");
     next( new ExpressError(404,"Page not found") );
