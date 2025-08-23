@@ -33,6 +33,7 @@ const userRouter= require("./routes/user.js");
 const passport= require("passport");
 const strategy=require("passport-local");
 const User=require("./models/user.js");
+const { redirect } = require("statuses");
 
 
 
@@ -143,7 +144,9 @@ app.use("/",userRouter);
 
 
 app.all( /.*/,(req,res,next)=>{
-    console.log(req.path);
+    
+    req.flash("error","Page not found");
+    res.redirect("/lists");
     next( new ExpressError(404,"Page not found") );
 })
 
